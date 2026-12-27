@@ -81,6 +81,13 @@ final class PlayerViewModel: DemandContinuationEffectSink, DemandContinuationOpe
 		set { session.hasRenderedFirstFrame = newValue }
 	}
 
+	/// Just entered this load and playback has never run yet. A single surface
+	/// tap starts playback only in this state; once playback has run and then
+	/// paused, resuming from the surface requires a double tap.
+	var isInitialUnplayed: Bool {
+		!isPlaying && !session.hasStartedPlaybackThisLoad
+	}
+
 	// MARK: - Playback Clock State Facade
 
 	var mediaTime: TimeInterval {

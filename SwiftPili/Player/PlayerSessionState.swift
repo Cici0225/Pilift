@@ -55,7 +55,12 @@ struct PlayerDecodeFallbackState: Equatable, Sendable {
 @MainActor
 @Observable
 final class PlayerSessionState {
-	var isPlaying = false
+	var isPlaying = false {
+		didSet { if isPlaying { hasStartedPlaybackThisLoad = true } }
+	}
+	/// True once playback has actually run for the current load. Distinguishes
+	/// "just entered, never played" from "paused during playback" for surface taps.
+	var hasStartedPlaybackThisLoad = false
 	var hasRenderedFirstFrame = false
 	var playbackRate: Float = 1.0
 	var currentQuality: Int = 116
@@ -120,6 +125,7 @@ final class PlayerSessionState {
 	var loadGeneration = 0 {
 		didSet {
 			guard loadGeneration != oldValue else { return }
+			hasStartedPlaybackThisLoad = false
 			endedAutoAdvance = nil
 			resetTransientSubtitleState()
 		}

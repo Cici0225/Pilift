@@ -1858,15 +1858,29 @@ struct PlayerStageInput {
 			guard surfaceLease == lease, surfaceInputEnabled else { return }
 			if let bullet {
 				DanmakuTapCoordinator.shared.presentCandidate(bullet, cid: vm.currentCid, mode: vm.mode, player: vm)
+			} else if vm.isInitialUnplayed {
+				// Just entered and never played: a single tap on the video
+				// surface (outside the controls) starts playback.
+				PlayerLog.log("[PlayerGesture] initial single-tap → play")
+				vm.play()
 			} else if portrait {
-				PlayerLog.log("[PlayerGesture] portrait single-tap → \(vm.isPlaying ? "pause" : "play")")
-				vm.togglePlayPause()
+				if vm.isPlaying {
+					PlayerLog.log("[PlayerGesture] portrait single-tap → pause")
+					vm.pause()
+				} else {
+					// Paused during playback: single tap must not resume;
+					// double tap resumes instead.
+					PlayerLog.log("[PlayerGesture] portrait single-tap while paused → ignored (double-tap resumes)")
+				}
 			} else {
 				withAnimation(.easeInOut(duration: 0.2)) { vm.showControls.toggle() }
 				scheduleHideControls()
 			}
 		}, double: {
-			if portrait, let onDoubleTapLike = activePortraitFullscreenContext?.onDoubleTapLike {
+			if !vm.isPlaying {
+				PlayerLog.log("[PlayerGesture] double-tap → play")
+				vm.play()
+			} else if portrait, let onDoubleTapLike = activePortraitFullscreenContext?.onDoubleTapLike {
 				PlayerHapticsManager.shared.playDoubleTapLikeHeartbeat()
 				session.pulse(at: location)
 				PlayerLog.log("[PlayerGesture] portrait double-tap → like")
