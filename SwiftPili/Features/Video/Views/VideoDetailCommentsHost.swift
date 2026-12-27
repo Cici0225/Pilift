@@ -614,6 +614,7 @@ extension VideoDetailView {
 		if isWideLayout { setStagePresentation(.stage) }
 		lifecycle.commentPresentation.isPresented = true
 		if lifecycle.showThread != nil { lifecycle.replyPresentation.isPresented = true }
+		if alreadyPresented { lifecycle.commentPresentation.representIfNeeded() }
 		if isWideLayout || alreadyPresented { recoverInitialCommentsIfNeeded() }
 	}
 

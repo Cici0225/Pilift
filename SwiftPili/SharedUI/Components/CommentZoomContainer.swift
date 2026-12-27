@@ -6,6 +6,11 @@ import UIKit
 protocol CommentZoomDismissalHost: AnyObject {
 	func dismissThenPerform(_ action: @escaping @MainActor () -> Void)
 	func cancelPendingAction()
+	func representIfNeeded()
+}
+
+extension CommentZoomDismissalHost {
+	func representIfNeeded() {}
 }
 
 @MainActor
@@ -25,6 +30,8 @@ final class CommentZoomPresentation {
 	}
 
 	func cancelPendingAction() { dismissalHost?.cancelPendingAction() }
+
+	func representIfNeeded() { dismissalHost?.representIfNeeded() }
 
 	func attach(_ host: any CommentZoomDismissalHost) {
 		dismissalHost = host

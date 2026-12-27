@@ -2911,12 +2911,9 @@ struct VideoDetailView {
 				presentMusic(dest, aid: info.aid)
 			},
 			onSelectTag: { tag in
-				if let jump = tag.jumpUrl, jump.hasPrefix("http"),
-				   let url = URL(string: jump.httpsURL) {
-					openURL(url)
-				} else {
-					coordinator.navigate(to: .search(.all, keyword: tag.tagName))
-				}
+				// Official activity tags carry a web jump_url; keep the tap
+				// inside the app on the native search/topic page instead.
+				coordinator.navigate(to: .search(.all, keyword: tag.tagName))
 			},
 			onOpenPartsSheet: {
 				guard let aid = snapshot.payload.info?.aid else { return }

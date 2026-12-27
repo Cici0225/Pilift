@@ -346,7 +346,9 @@ struct UserSpaceFeedTrigger: Equatable {
 				durationText: item.length, views: item.play ?? 0, publishedAt: item.created, action: .video(target))
 		}
 		for item in viewModel.userArticles {
-			let pic = item.bannerUrl ?? item.imageUrls?.first ?? ""
+			let pic = ([item.bannerUrl] + (item.imageUrls ?? []) + (item.originalImageUrls ?? []))
+				.compactMap { $0?.trimmingCharacters(in: .whitespacesAndNewlines) }
+				.first { !$0.isEmpty } ?? ""
 			add("a:\(item.id)", title: item.title ?? "", sources: .singleUnclassified(pic),
 				views: item.stats?.view ?? 0, publishedAt: item.publishTime, action: .article(item.id))
 		}

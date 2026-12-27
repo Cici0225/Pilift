@@ -36,9 +36,7 @@ struct PortraitDetailsPageState {
 		func action(for tag: VideoTag) -> Action? {
 			// The shared tag flow can keep its buttons when only a jump URL changes.
 			guard let current = normal.first(where: { $0.id == tag.id && $0.tagName == tag.tagName }) else { return nil }
-			if let jump = current.jumpUrl, jump.hasPrefix("http"), let url = URL(string: jump.httpsURL) {
-				return .url(url)
-			}
+			// Activity tags jump to a web page via jump_url; route natively.
 			return .search(current.tagName)
 		}
 

@@ -5415,6 +5415,7 @@ struct UserArticlesResult: Decodable, Sendable {
 		let summary: String?
 		let bannerUrl: String?
 		let imageUrls: [String]?
+		let originalImageUrls: [String]?
 		let publishTime: Int?
 		let stats: Stats?
 
@@ -5426,6 +5427,7 @@ struct UserArticlesResult: Decodable, Sendable {
 			case id, title, summary, stats
 			case bannerUrl = "banner_url"
 			case imageUrls = "image_urls"
+			case originalImageUrls = "origin_image_urls"
 			case publishTime = "publish_time"
 		}
 	}

@@ -122,6 +122,10 @@ final class CommentDrawerViewController: UIViewController,
 			} else {
 				dismiss()
 			}
+		} else if new.isPresented && !isShown && !isAnimating && !isDragging {
+			// Presented on paper but no surface: re-present instead of
+			// leaving every tap on the page behind it dead.
+			present()
 		} else if isShown {
 			let needsImmediateFlush = previousAllowsInteractiveDismissal != new.allowsInteractiveDismissal
 				|| previousInterfaceStyle != new.interfaceStyle
@@ -176,6 +180,11 @@ final class CommentDrawerViewController: UIViewController,
 	}
 
 	func cancelPendingAction() { pendingAction = nil }
+
+	func representIfNeeded() {
+		guard props?.isPresented == true, !isShown, !isAnimating, !isDragging else { return }
+		present()
+	}
 
 	// MARK: Content
 

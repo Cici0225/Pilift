@@ -358,7 +358,11 @@ final class VideoDetailColumnController: UIViewController {
 		layoutColumn()
 		let covered = immersive || (layout.presentation == nil && commentsPresented)
 		column.view.isHidden = immersive
-		column.view.isUserInteractionEnabled = !covered
+		// The comment drawer covers the column itself when it is actually shown.
+		// Gating touches on the presented flag alone dead-locks the header
+		// (title expand, playlist/parts, hot comments) whenever the drawer
+		// state and its surface disagree, with no tap able to recover it.
+		column.view.isUserInteractionEnabled = !immersive
 		column.view.accessibilityElementsHidden = covered
 		let creatorModel: UIKitVideoCreatorActionsCell.Model? = rows.compactMap {
 			if case .creatorActions(let model) = $0 { return model }
